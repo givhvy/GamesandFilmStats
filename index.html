@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies & Games Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 Movies & Games Tracker 🎮</h1>
+            <p>Track all the movies you've watched and games you've played</p>
+        </header>
+
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="movies">Movies</button>
+            <button class="tab-btn" data-tab="games">Games</button>
+        </div>
+
+        <!-- Movies Section -->
+        <div id="movies" class="tab-content active">
+            <div class="two-column-layout">
+                <div class="left-column">
+                    <div class="add-section">
+                        <h2>Add New Movie</h2>
+                        <form id="movie-form">
+                            <input type="text" id="movie-title" placeholder="Movie title" required>
+
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="movie-status" value="complete" required>
+                                    <span class="radio-btn">Complete</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="movie-status" value="doing">
+                                    <span class="radio-btn">Doing</span>
+                                </label>
+                            </div>
+
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="movie-rating" value="good" required>
+                                    <span class="radio-btn">👍 Good</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="movie-rating" value="bad">
+                                    <span class="radio-btn">👎 Bad</span>
+                                </label>
+                            </div>
+
+                            <button type="submit">Add Movie</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="list-section">
+                        <h2>My Movies</h2>
+                        <div id="movie-list" class="item-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Games Section -->
+        <div id="games" class="tab-content">
+            <div class="two-column-layout">
+                <div class="left-column">
+                    <div class="add-section">
+                        <h2>Add New Game</h2>
+                        <form id="game-form">
+                            <input type="text" id="game-title" placeholder="Game title" required>
+
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="game-status" value="complete" required>
+                                    <span class="radio-btn">Complete</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="game-status" value="doing">
+                                    <span class="radio-btn">Doing</span>
+                                </label>
+                            </div>
+
+                            <div class="radio-group">
+                                <label class="radio-label">
+                                    <input type="radio" name="game-rating" value="good" required>
+                                    <span class="radio-btn">👍 Good</span>
+                                </label>
+                                <label class="radio-label">
+                                    <input type="radio" name="game-rating" value="bad">
+                                    <span class="radio-btn">👎 Bad</span>
+                                </label>
+                            </div>
+
+                            <button type="submit">Add Game</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="right-column">
+                    <div class="list-section">
+                        <h2>My Games</h2>
+                        <div id="game-list" class="item-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <!-- Firebase Config -->
+    <script src="firebase-config.js"></script>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
