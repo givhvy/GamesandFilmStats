@@ -2,6 +2,12 @@
 let movies = [];
 let games = [];
 
+// Check if Firebase is loaded
+if (typeof firebase === 'undefined') {
+    console.error('Firebase is not loaded!');
+    alert('Firebase connection error. Please check console.');
+}
+
 // Firebase database references
 const moviesRef = database.ref('movies');
 const gamesRef = database.ref('games');
@@ -11,12 +17,20 @@ moviesRef.on('value', (snapshot) => {
     const data = snapshot.val();
     movies = data ? Object.values(data) : [];
     displayMovies();
+    console.log('Movies loaded:', movies.length);
+}, (error) => {
+    console.error('Error loading movies:', error);
+    alert('Error loading movies: ' + error.message);
 });
 
 gamesRef.on('value', (snapshot) => {
     const data = snapshot.val();
     games = data ? Object.values(data) : [];
     displayGames();
+    console.log('Games loaded:', games.length);
+}, (error) => {
+    console.error('Error loading games:', error);
+    alert('Error loading games: ' + error.message);
 });
 
 // Tab switching
@@ -48,10 +62,18 @@ document.getElementById('movie-form').addEventListener('submit', (e) => {
         rating: document.querySelector('input[name="movie-rating"]:checked').value
     };
 
-    // Save to Firebase
-    moviesRef.child(movie.id).set(movie);
+    console.log('Adding movie:', movie);
 
-    e.target.reset();
+    // Save to Firebase
+    moviesRef.child(movie.id).set(movie)
+        .then(() => {
+            console.log('Movie added successfully!');
+            e.target.reset();
+        })
+        .catch((error) => {
+            console.error('Error adding movie:', error);
+            alert('Error adding movie: ' + error.message);
+        });
 });
 
 // Game form submission
@@ -66,10 +88,18 @@ document.getElementById('game-form').addEventListener('submit', (e) => {
         rating: document.querySelector('input[name="game-rating"]:checked').value
     };
 
-    // Save to Firebase
-    gamesRef.child(game.id).set(game);
+    console.log('Adding game:', game);
 
-    e.target.reset();
+    // Save to Firebase
+    gamesRef.child(game.id).set(game)
+        .then(() => {
+            console.log('Game added successfully!');
+            e.target.reset();
+        })
+        .catch((error) => {
+            console.error('Error adding game:', error);
+            alert('Error adding game: ' + error.message);
+        });
 });
 
 // Display movies
