@@ -32,12 +32,13 @@ const firebaseConfig = {
 };
 ```
 
-### 2. Enable Firebase Realtime Database
+### 2. Enable Firestore Database
 
-1. In Firebase Console, go to **Realtime Database**
+1. In Firebase Console, go to **Firestore Database**
 2. Click **Create Database**
-3. Choose your location
-4. Start in **test mode** (you can change security rules later)
+3. Choose your location (e.g., asia-southeast1)
+4. Start in **Test mode**
+5. Click **Enable**
 
 ### 3. Deploy to Vercel
 

@@ -8,26 +8,31 @@ if (typeof firebase === 'undefined') {
     alert('Firebase connection error. Please check console.');
 }
 
-// Firebase database references
-const moviesRef = database.ref('movies');
-const gamesRef = database.ref('games');
+// Firestore collections
+const moviesCollection = db.collection('movies');
+const gamesCollection = db.collection('games');
 
-// Load data from Firebase
-moviesRef.on('value', (snapshot) => {
-    const data = snapshot.val();
-    movies = data ? Object.values(data) : [];
-    displayMovies();
+// Load movies from Firestore
+moviesCollection.onSnapshot((snapshot) => {
+    movies = [];
+    snapshot.forEach((doc) => {
+        movies.push({ id: doc.id, ...doc.data() });
+    });
     console.log('Movies loaded:', movies.length);
+    displayMovies();
 }, (error) => {
     console.error('Error loading movies:', error);
     alert('Error loading movies: ' + error.message);
 });
 
-gamesRef.on('value', (snapshot) => {
-    const data = snapshot.val();
-    games = data ? Object.values(data) : [];
-    displayGames();
+// Load games from Firestore
+gamesCollection.onSnapshot((snapshot) => {
+    games = [];
+    snapshot.forEach((doc) => {
+        games.push({ id: doc.id, ...doc.data() });
+    });
     console.log('Games loaded:', games.length);
+    displayGames();
 }, (error) => {
     console.error('Error loading games:', error);
     alert('Error loading games: ' + error.message);
@@ -55,17 +60,17 @@ document.getElementById('movie-form').addEventListener('submit', (e) => {
     e.preventDefault();
 
     const movie = {
-        id: Date.now(),
         title: document.getElementById('movie-title').value,
         date: new Date().toISOString().split('T')[0],
         status: document.querySelector('input[name="movie-status"]:checked').value,
-        rating: document.querySelector('input[name="movie-rating"]:checked').value
+        rating: document.querySelector('input[name="movie-rating"]:checked').value,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
     };
 
     console.log('Adding movie:', movie);
 
-    // Save to Firebase
-    moviesRef.child(movie.id).set(movie)
+    // Save to Firestore
+    moviesCollection.add(movie)
         .then(() => {
             console.log('Movie added successfully!');
             e.target.reset();
@@ -81,17 +86,17 @@ document.getElementById('game-form').addEventListener('submit', (e) => {
     e.preventDefault();
 
     const game = {
-        id: Date.now(),
         title: document.getElementById('game-title').value,
         date: new Date().toISOString().split('T')[0],
         status: document.querySelector('input[name="game-status"]:checked').value,
-        rating: document.querySelector('input[name="game-rating"]:checked').value
+        rating: document.querySelector('input[name="game-rating"]:checked').value,
+        timestamp: firebase.firestore.FieldValue.serverTimestamp()
     };
 
     console.log('Adding game:', game);
 
-    // Save to Firebase
-    gamesRef.child(game.id).set(game)
+    // Save to Firestore
+    gamesCollection.add(game)
         .then(() => {
             console.log('Game added successfully!');
             e.target.reset();
@@ -128,7 +133,7 @@ function displayMovies() {
                     ${getStatusText(movie.status)}
                 </div>
             </div>
-            <button class="delete-btn" onclick="deleteMovie(${movie.id})">Delete</button>
+            <button class="delete-btn" onclick="deleteMovie('${movie.id}')">Delete</button>
         </div>
     `).join('');
 }
@@ -159,7 +164,7 @@ function displayGames() {
                     ${getStatusText(game.status)}
                 </div>
             </div>
-            <button class="delete-btn" onclick="deleteGame(${game.id})">Delete</button>
+            <button class="delete-btn" onclick="deleteGame('${game.id}')">Delete</button>
         </div>
     `).join('');
 }
@@ -167,14 +172,28 @@ function displayGames() {
 // Delete movie
 function deleteMovie(id) {
     if (confirm('Are you sure you want to delete this movie?')) {
-        moviesRef.child(id).remove();
+        moviesCollection.doc(id).delete()
+            .then(() => {
+                console.log('Movie deleted successfully!');
+            })
+            .catch((error) => {
+                console.error('Error deleting movie:', error);
+                alert('Error deleting movie: ' + error.message);
+            });
     }
 }
 
 // Delete game
 function deleteGame(id) {
     if (confirm('Are you sure you want to delete this game?')) {
-        gamesRef.child(id).remove();
+        gamesCollection.doc(id).delete()
+            .then(() => {
+                console.log('Game deleted successfully!');
+            })
+            .catch((error) => {
+                console.error('Error deleting game:', error);
+                alert('Error deleting game: ' + error.message);
+            });
     }
 }
 
